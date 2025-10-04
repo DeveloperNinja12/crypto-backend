@@ -4,6 +4,7 @@ import { GlobalExceptionFilter } from './common/service/exceptionFilter';
 import { ConfigService } from '@nestjs/config';
 import { json } from 'express';
 import rateLimit from 'express-rate-limit';
+import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -25,6 +26,14 @@ async function bootstrap() {
       windowMs: 60 * 1000, // 1 minute
       max: 60, // limit each IP to 60 requests per minute
       message: 'Too many requests, please try again later.',
+    }),
+  );
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      /* transform: true,
+      whitelist: true,
+      forbidNonWhitelisted: false, */
     }),
   );
 
