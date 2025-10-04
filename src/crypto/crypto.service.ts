@@ -6,7 +6,7 @@ import axios from 'axios';
 @Injectable()
 export class CryptoService {
   private readonly apiKey: string;
-  private readonly baseUrl = 'https://min-api.cryptocompare.com/data';
+  private readonly baseUrl : string;
 
   constructor(
     private readonly httpService: HttpService,
@@ -16,6 +16,12 @@ export class CryptoService {
     if (!apiKey) {
       throw new Error('CRYPTOCOMPARE_API_KEY is not defined in environment variables');
     }
+
+    const baseUrl = this.configService.get<string>('CRYPTO_API_BASE_URL');
+    if (!baseUrl) {
+      throw new Error('CRYPTO_API_BASE_URL is not defined in environment variables');
+    }
+    this.baseUrl = baseUrl;
     this.apiKey = apiKey;
   }
 
@@ -67,7 +73,6 @@ export class CryptoService {
         };
         return payload
     } catch (error) {
-      console.log(error)
       throw new BadRequestException("Failed to fetch price");
     }
   }

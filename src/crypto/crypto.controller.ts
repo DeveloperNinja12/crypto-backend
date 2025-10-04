@@ -1,16 +1,17 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { CryptoService } from './crypto.service';
+import { EndPoints, MODULE } from 'src/enums/endpoint.enum';
+import { GetHistoryDto } from './dto/getHistoryDto';
 
-@Controller('api')
+@Controller(MODULE.API)
 export class CryptoController {
   constructor(private readonly cryptoService: CryptoService) {}
 
-  @Get('history')
+  @Get(EndPoints.HISTORY)
   async getHistory(
-    @Query('symbol') symbol: string = 'BTC',
-    @Query('currency') currency: string = 'USD',
-    @Query('limit') limit: number = 30,
+    @Query() dto: GetHistoryDto,
   ) {
+      const {symbol, currency, limit} = dto
     return this.cryptoService.getHistoricalData(symbol, currency, limit);
   }
 }
